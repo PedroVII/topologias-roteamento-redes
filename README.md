@@ -6,7 +6,11 @@ Projeto prático de infraestrutura e arquitetura de redes desenvolvido no **Cisc
 
 ## 🎯 Objetivo do Projeto
 
-Simular o funcionamento de uma rede local (LAN) e sua interconexão entre diferentes segmentos de rede, aplicando boas práticas de endereçamento IP, segurança na camada de enlace e monitoramento de tráfego ponta a ponta.
+Simular o funcionamento de uma rede local (LAN) e sua interconexão entre diferentes segmentos de rede (estações de Manufatura, Acabamento, Embalagem e infraestrutura de Servidores Fábrica/DNS), aplicando boas práticas de endereçamento IP, segurança na camada de enlace e monitoramento de tráfego ponta a ponta.
+
+### 🗺️ Arquitetura Lógica da Topologia
+
+![Topologia da Intranet no Cisco Packet Tracer](topologia-intranet.png)
 
 ---
 
@@ -17,3 +21,10 @@ Simular o funcionamento de uma rede local (LAN) e sua interconexão entre difere
 * **Roteamento entre Redes:** Configuração de roteadores e *default gateways* para permitir a comunicação entre diferentes sub-redes dentro da intranet.
 * **Serviços de Rede Local:** Implementação e integração de servidores locais (como DHCP/DNS/Web) para automação e disponibilização de recursos internos.
 * **Análise de Protocolos e Diagnóstico:** Inspeção do tráfego de pacotes (modelo em camadas, TCP/IP) e validação de conectividade utilizando ferramentas de diagnóstico como `ping` e `traceroute`.
+
+* ## 📂 Estrutura do Repositório
+
+```text
+├── projeto-aula.pkt          # Arquivo principal da topologia no Cisco Packet Tracer
+├── topologia-intranet.png    # Captura de tela da arquitetura lógica da rede
+└── README.md                 # Documentação da arquitetura e conceitos aplicados
