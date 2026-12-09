@@ -14,6 +14,27 @@ Simular o funcionamento de uma rede local (LAN) e sua interconexão entre difere
 
 ---
 
+### 📋 Plano de Endereçamento IP e Dispositivos
+
+A intranet está segmentada em duas sub-redes principais interligadas pelo **Router0 (Cisco 1841)**: a rede operacional das estações de trabalho (`193.168.3.0/24`) e a rede dos servidores internos (`9.0.0.0/8`).
+
+| Dispositivo | Modelo / Tipo | Interface | Endereço IP / Máscara | Default Gateway | Servidor DNS |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Router0** | Cisco 1841 | `FastEthernet0/0` (LAN) | `193.168.3.1/24` | — | — |
+| **Router0** | Cisco 1841 | `FastEthernet0/1` (Servidores) | `9.9.9.1/8` | — | — |
+| **Switch0** | Cisco 2950T-24 | `Fa0/1` a `Fa0/7` (Ativas) | Camada 2 (VLAN 1) | — | — |
+| **Switch1** | Cisco 2950-24 | `Fa0/1` a `Fa0/3` (Ativas) | Camada 2 (VLAN 1) | — | — |
+| **Servidor DNS** | Server-PT | `FastEthernet0` | `9.0.9.9/8` | `9.9.9.1` | — |
+| **Servidor fabrica** | Server-PT | `FastEthernet0` | `9.0.255.255/8` | `9.9.9.1` | — |
+| **Acabamento 2** | PC-PT | `FastEthernet0` | `193.168.3.2/24` | `193.168.3.1` | `9.0.9.9` |
+| **PC2 Embalagem 1** | PC-PT | `FastEthernet0` | `193.168.3.3/24` | `193.168.3.1` | `9.0.9.9` |
+| **PC1 Acabamento 1** | PC-PT | `FastEthernet0` | `193.168.3.4/24` | `193.168.3.1` | `9.0.9.9` |
+| **PC5 Embalagem 2** | PC-PT | `FastEthernet0` | `193.168.3.5/24` | `193.168.3.1` | `9.0.9.9` |
+| **Manufatura 1** | PC-PT | `FastEthernet0` | `193.168.3.6/24` | `193.168.3.1` | `9.0.9.9` |
+| **PC0 Manufatura 2** | PC-PT | `FastEthernet0` | `193.168.3.7/24` | `193.168.3.1` | `9.0.9.9` |
+
+---
+
 ## 🛠️ Conceitos e Tecnologias Aplicadas
 
 * **Conectividade e Comutação (Camada 2):** Interligação de estações de trabalho por meio de *switches*, diferenciação de domínios de colisão/broadcast e prevenção contra vulnerabilidades básicas em comutadores.
